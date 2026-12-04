@@ -1,0 +1,93 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>Mark attendance</h2>
+
+<form method="POST">
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <label class="form-label">
+                student
+            </label>
+            <select
+                name="student_id"
+                class="form-control"
+                required
+            >
+
+            <option value="">
+                select student
+                 
+            </option>
+            {% for student in students3 %}
+            <option
+                value="{{ student.student_id }}"
+            >
+                {{ student.first_name }}
+                {{ student.last_name}}
+
+            </option>
+            {% endfor %}
+
+            </select>
+
+        
+        </div>
+        <div class="col-md-3">
+            <label class="form-lable">
+                attendance date
+            </label>
+            <input
+                type="date"
+                name="attendance_date"
+                class="form_control"
+                required
+            />
+        </div>
+        <div class="col-md-3">
+             <label class="form-lable">
+                status
+             </label>
+        <select
+            name="attendance_status"
+            class="form-control"
+            required
+        >
+            <option value="present">
+                present
+            </option>
+            <option value="Absent">
+                Absent
+            </option>
+            <option value="Leave">
+                Leave
+            </option>
+                
+            </select>
+        </div>
+    </div>
+            
+        
+    </div>
+    <div class="col-md-3">
+        <lable class="form-lable">
+            Remarks
+        </lable>
+        <textarea
+            name="remarks"
+            class="form-control"
+            rows="3"
+        ></textarea>
+    </div>
+    <button
+        type="submit"
+        class="btn btn-primary mt-4"
+    >
+        save attendance
+    </button>
+
+
+    
+</form>
+{% endblock %}
