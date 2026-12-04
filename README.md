@@ -11,7 +11,7 @@ Student Task Manager is a beginner-friendly backend web application developed us
  - CSS
  - JavaScript
  
-##Features
+## Features
 
  - Student Management
  - Attendance Management
@@ -22,7 +22,7 @@ Student Task Manager is a beginner-friendly backend web application developed us
  - Login Authentication
  - Dashboard Analytics
 
-##Technologies Used
+## Technologies Used
 
  - Python
  - Flask
@@ -31,8 +31,8 @@ Student Task Manager is a beginner-friendly backend web application developed us
  - Bootstrap
  - jQuery
  - DataTables
- - 
-##Modules
+
+## Modules
 
  1 Student CRUD
  2 Attendance
@@ -41,7 +41,7 @@ Student Task Manager is a beginner-friendly backend web application developed us
  5 Reports
  6 Authentication
 
-##Learning Concepts
+## Learning Concepts
 
  - CRUD Operations
  - SQL Queries
