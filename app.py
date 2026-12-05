@@ -76,6 +76,10 @@ def logout():
 @app.route('/')
 def home():
 
+     # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
+
     #Create database connection
     connection = get_database_connection()
 
@@ -87,20 +91,20 @@ def home():
     # -------------------------------------
 
     cursor.execute(
-        "SELECT COUNT(*) FROM students3"
+        "SELECT COUNT(*) AS total FROM students3"
     )
 
-    total_students3 = cursor.fetchall()[0]
+    total_students3 = cursor.fetchone()["total"]
 
     # --------------------------------------
     # Total Tasks
     # -------------------------------------
     
     cursor.execute(
-        "SELECT COUNT(*) FROM tasks"
+        "SELECT COUNT(*) AS tasks FROM tasks"
     )
     
-    total_tasks = cursor.fetchall()[0]
+    total_tasks = cursor.fetchone()["tasks"]
 
 
     # --------------------------------------
@@ -108,20 +112,20 @@ def home():
     # -------------------------------------
         
     cursor.execute(
-        "SELECT COUNT(*) FROM attendance"
+        "SELECT COUNT(*) AS attendance FROM attendance"
     )
         
-    total_attendance = cursor.fetchall()[0]
+    total_attendance = cursor.fetchone()["attendance"]
 
     # --------------------------------------
     # Total assignment
     # -------------------------------------
         
     cursor.execute(
-        "SELECT COUNT(*) FROM student_tasks"
+        "SELECT COUNT(*) AS total FROM student_tasks"
     )
         
-    total_assignments = cursor.fetchall()[0]
+    total_assignments = cursor.fetchone()["total"]
      
   
     cursor.close()
